@@ -32,9 +32,9 @@ using namespace std;
 #define rin() freopen("in.txt", "r", stdin)
 #define wrout() freopen("out.txt", "w", stdout)
 #define fst                       \
-    ios_base::sync_with_stdio(0); \
-    cin.tie(0);                   \
-    cout.tie(0);
+	ios_base::sync_with_stdio(0); \
+	cin.tie(0);                   \
+	cout.tie(0);
 
 // Loops
 #define fr(i, s, e) for (int i = s; i < e; i++)
@@ -54,32 +54,32 @@ void no() { cout << "NO\n"; }
 const int mod = 1000000007;
 // 28722900390631
 const int inf = 2e18 + 19;
-const int MX = 200015;
+const int MX = 300015;
 const int pi = acos(-1.0);
 const int seed = 997;
 // 769 919 647 839
 
-const int mx = (1 << 24);
+const int mx = (1 << 20);
 int tree[mx + 5];
 
 int read(int idx)
 {
-    int sum = 0;
-    while (idx > 0)
-    {
-        sum += tree[idx];
-        idx -= (idx & -idx);
-    }
-    return sum;
+	int sum = 0;
+	while (idx > 0)
+	{
+		sum += tree[idx];
+		idx -= (idx & -idx);
+	}
+	return sum;
 }
 
 void update(int idx, int val)
 {
-    while (idx <= mx)
-    {
-        tree[idx] += val;
-        idx += (idx & -idx);
-    }
+	while (idx <= mx)
+	{
+		tree[idx] += val;
+		idx += (idx & -idx);
+	}
 }
 
 int a[MX];
@@ -88,68 +88,60 @@ mii mp;
 
 int32_t main()
 {
-    // rin();
-    // wrout();
-    fst;
+	// rin();
+	// wrout();
+	fst;
 
-    int n, l, r;
-    cin >> n >> l >> r;
+	int n, l, r;
+	cin >> n >> l >> r;
 
-    int tot = 0;
-    s.insert(0);
-    s.insert(-inf);
-    s.insert(inf);
+	int tot = 0;
+	s.insert(0);
+	s.insert(-inf);
+	s.insert(inf);
 
-    fr(i, 0, n)
-    {
-        cin >> a[i];
-        tot += a[i];
-        s.insert(tot);
-    }
+	fr(i, 0, n)
+	{
+		cin >> a[i];
+		tot += a[i];
+		s.insert(tot);
+	}
 
-    int cnt = 1;
-    for (auto u : s)
-    {
-        mp[u] = cnt++;
-    }
+	int cnt = 1;
+	for (auto u : s)
+	{
+		mp[u] = cnt++;
+	}
 
-    s.clear();
-    tot = 0;
-    s.insert(0);
-    s.insert(inf);
-    s.insert(-inf);
-    mem(tree, 0);
-    update(mp[tot], 1);
+	s.clear();
+	tot = 0;
+	s.insert(0);
+	s.insert(inf);
+	s.insert(-inf);
+	mem(tree, 0);
+	update(mp[tot], 1);
 
-    int ans = 0;
-    fr(i, 0, n)
-    {
-        tot += a[i];
-        int lo = tot - l;
-        int hi = tot - r;
+	int ans = 0;
+	fr(i, 0, n)
+	{
+		tot += a[i];
+		int lo = tot - l;
+		int hi = tot - r;
 
-        auto _l = s.upper_bound(lo);
-        auto _h = s.upper_bound(hi);
+		auto _l = s.upper_bound(lo);
+		auto _h = s.lower_bound(hi);
 
-        cout << lo << " " << hi << endl;
+		// cout << lo << " " << hi << endl;
 
-        int x;
+		int x = read(mp[(*_l)] - 1) - read(mp[(*_h)] - 1);
 
-        if (lo <= hi)
-        {
-            x = read(mp[(*_l)] - 1);
-        }
-        else
-        {
-            x = read(mp[(*_h)] - 1);
-        }
-        cout << x << endl;
-        ans += x;
+		// cout << x << endl;
+		ans += x;
 
-        s.insert(tot);
-        update(mp[tot], 1);
-    }
+		s.insert(tot);
+		update(mp[tot], 1);
+	}
 
-    cout << ans << endl;
-    return 0;
+	cout << ans << endl;
+	return 0;
 }
